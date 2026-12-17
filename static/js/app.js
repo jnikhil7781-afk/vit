@@ -298,8 +298,10 @@
         rest = parts.slice(1).join(":");
       }
       const temps = rest
+        .trim()
         .split(/[,\s]+/)
-        .map((s) => Number(s.trim()))
+        .filter(Boolean)
+        .map((s) => Number(s))
         .filter((n) => !Number.isNaN(n));
       return { date: label, temps };
     });
@@ -384,8 +386,10 @@
   // ---------- Potato Late Blight & Leaf Wetness ----------
   function parseNumberList(str) {
     return str
+      .trim()
       .split(/[,\s]+/)
-      .map((s) => Number(s.trim()))
+      .filter(Boolean)
+      .map((s) => Number(s))
       .filter((n) => !Number.isNaN(n));
   }
 

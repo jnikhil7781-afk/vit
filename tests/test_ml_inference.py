@@ -36,6 +36,8 @@ def test_presets_produce_expected_risk_separation():
 
     assert high["consensus"]["risk_level"] == "HIGH"
     assert high["consensus"]["recommended_model_probability"] > 0.85
+    for m in high["models"]:
+        assert m["risk_probability"] > 0.75, f"{m['id']} too low on severe outbreak: {m['risk_probability']}"
 
     assert low["consensus"]["risk_level"] == "LOW"
     assert low["consensus"]["recommended_model_probability"] < 0.10

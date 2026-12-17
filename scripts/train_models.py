@@ -99,8 +99,13 @@ def generate_algiers_weather_dataset(n_samples: int = 5018, seed: int = 42) -> T
         100.0,
     )
     rain_event = (humidity > 72.0) & (rng.random(n_samples) < np.clip((humidity - 64.0) / 38.0, 0.05, 0.92))
-    precip = np.where(rain_event, rng.gamma(shape=1.35, scale=6.2, size=n_samples), 0.0)
-    precip = np.round(np.clip(precip, 0.0, 95.0), 2)
+    heavy_storm = rain_event & (rng.random(n_samples) < 0.16)
+    precip = np.where(
+        heavy_storm,
+        rng.uniform(22.0, 95.0, size=n_samples),
+        np.where(rain_event, rng.gamma(shape=1.4, scale=7.5, size=n_samples), 0.0),
+    )
+    precip = np.round(np.clip(precip, 0.0, 100.0), 2)
     precipprob = np.clip(
         np.where(rain_event, 60.0 + 0.4 * humidity + rng.normal(0, 8.0, size=n_samples), 0.25 * cloudcover + rng.normal(0, 6.0, size=n_samples)),
         0.0,
