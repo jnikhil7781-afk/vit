@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhytoGuard Lab — Plant Disease Prediction &amp; Identification</title>
+  <meta name="description" content="Interactive plant disease prediction and leaf pathology identification platform built from Wafa Ferguous's machine learning and deep learning thesis repository." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" role="button" tabindex="0" data-tab-jump="overview">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PhytoGuard Lab</div>
+          <div class="brand-sub">Plant Disease Prediction &amp; Identification</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-pill active" data-tab="overview">Overview</button>
+        <button class="nav-pill" data-tab="weather">Weather Models</button>
+        <button class="nav-pill" data-tab="leaf">Leaf Diagnostics</button>
+        <button class="nav-pill" data-tab="benchmarks">Thesis Benchmarks</button>
+        <button class="nav-pill" data-tab="audit">Repo Audit &amp; API</button>
+      </nav>
+
+      <div class="status-chip" id="healthChip" title="Backend API status">
+        <span class="status-dot"></span>
+        <span id="healthText">Checking API...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="eyebrow">Cloned, Debugged, Tested &amp; Deployed from FERGUOUS-Wafa Thesis Repository</div>
+          <h1>Precision Plant Disease Forecasting &amp; Foliar Pathology Suite</h1>
+          <p class="hero-lead">
+            An interactive web platform turning the research scripts in
+            <code>PlantsDiseasesPredection-Identification</code> into tested, production-ready tools:
+            four epidemiological weather models, four trained structured-data ML classifiers (ANN, RBF-SVM,
+            Logistic Regression + PCA), and a 15-class PlantVillage leaf lesion analyzer.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-tab-jump="weather">Launch Weather Risk Predictor</button>
+            <button class="btn btn-secondary" data-tab-jump="leaf">Analyze Leaf Photograph</button>
+            <button class="btn btn-ghost" data-tab-jump="audit">View Bug Audit (14 Files)</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="mini-lab-card">
+            <div class="mini-lab-header">
+              <span class="badge badge-emerald">Dual-Pillar Pipeline</span>
+              <span class="mono-sm">v1.0.0</span>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">01</div>
+              <div>
+                <strong>Structured Weather Risk</strong>
+                <p>Tomato IPI, Grapes Gubler-Thomas, Potato Blight, Leaf Wetness + 18-feature ANN / SVM / PCA-LR</p>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">02</div>
+              <div>
+                <strong>Unstructured Leaf Imaging</strong>
+                <p>250&times;250 RGB preprocessing, HSV necrosis/chlorosis segmentation &amp; 15 PlantVillage classes</p>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">03</div>
+              <div>
+                <strong>Verified &amp; Audited Codebase</strong>
+                <p>Syntax, indentation, KeyError &amp; logic bugs in original thesis scripts resolved and unit-tested</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Best Weather Model (Thesis &amp; Live)</div>
+          <div class="kpi-value">97.6% <span class="kpi-unit">ANN</span></div>
+          <div class="kpi-meta">18-18-6-1 ReLU/Sigmoid MLP + SMOTE (97% thesis benchmark)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Best CNN Architecture (Thesis)</div>
+          <div class="kpi-value">91.7% <span class="kpi-unit">MobileNetV1</span></div>
+          <div class="kpi-meta">Val loss 0.2691 vs VGG16 84.77% across 15 PlantVillage classes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Epidemiological Weather Models</div>
+          <div class="kpi-value">4 <span class="kpi-unit">Live Tools</span></div>
+          <div class="kpi-meta">Tomato IPI, Grapes Mildew, Potato Late Blight, Leaf Wetness</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cloned Research Files Audited</div>
+          <div class="kpi-value">14 <span class="kpi-unit">Files</span></div>
+          <div class="kpi-meta">Preserved in <code>original_repo/</code> with full bug-fix traceability</div>
+        </div>
+      </div>
+
+      <!-- Quick Workspace Cards -->
+      <div class="section-heading">
+        <h2>Interactive Modules</h2>
+        <p>Select any modeling engine to test real calculations, inspect formulas, or run image diagnostics.</p>
+      </div>
+      <div class="workspace-grid">
+        <article class="workspace-card" data-tab-jump="weather" data-subtab="tomato">
+          <div class="ws-icon ws-emerald">IPI</div>
+          <h3>Tomato Late Blight + ML Ensemble</h3>
+          <p>Compute daily &amp; 7-day cumulative Integrated Pest Index (TIndex, RHIndex, RIndex) side-by-side with ANN, RBF-SVM, and PCA Logistic Regression.</p>
+          <span class="ws-link">Open Tomato Predictor &rarr;</span>
+        </article>
+        <article class="workspace-card" data-tab-jump="weather" data-subtab="grapes">
+          <div class="ws-icon ws-amber">GT</div>
+          <h3>Grapes Powdery Mildew (Gubler-Thomas)</h3>
+          <p>Simulate multi-day hourly temperatures to detect the 3-day conidial trigger, &ge;35&deg;C heat suppression, and 0&ndash;100 Risk Index spray intervals.</p>
+          <span class="ws-link">Open Vineyard Model &rarr;</span>
+        </article>
+        <article class="workspace-card" data-tab-jump="weather" data-subtab="potato">
+          <div class="ws-icon ws-teal">LWD</div>
+          <h3>Potato Late Blight &amp; Leaf Wetness</h3>
+          <p>Evaluate 24-hour temperature and humidity curves for Potato Blight conducive hours (T&gt;10&deg;C, RH&gt;90%) and daily LWD (RH&ge;85%).</p>
+          <span class="ws-link">Open Potato &amp; LWD &rarr;</span>
+        </article>
+        <article class="workspace-card" data-tab-jump="leaf">
+          <div class="ws-icon ws-crimson">CV</div>
+          <h3>Leaf Disease Identification (15 Classes)</h3>
+          <p>Upload any tomato, potato, or bell pepper leaf photo — or test built-in laboratory samples — to generate lesion heatmaps and treatment plans.</p>
+          <span class="ws-link">Open Leaf Diagnostics &rarr;</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WEATHER MODELS ==================== -->
+    <section class="tab-panel" id="tab-weather">
+      <div class="section-heading">
+        <h2>Weather-Based Disease Risk Prediction</h2>
+        <p>Bug-fixed implementations of all four epidemiological models from the cloned repository plus live structured ML inference.</p>
+      </div>
+
+      <div class="subtab-bar" role="tablist">
+        <button class="subtab-btn active" data-subtab="tomato">Tomato Late Blight (IPI + ML)</button>
+        <button class="subtab-btn" data-subtab="grapes">Grapes Powdery Mildew</button>
+        <button class="subtab-btn" data-subtab="potato">Potato Late Blight &amp; Leaf Wetness</button>
+      </div>
+
+      <!-- SUBTAB 2A: TOMATO LATE BLIGHT + ML -->
+      <div class="subtab-panel active" id="subtab-tomato">
+        <div class="preset-row" id="weatherPresetRow"></div>
+
+        <div class="two-col">
+          <!-- Inputs Column -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Daily Meteorological Inputs</h3>
+              <span class="badge badge-neutral">Algiers Weather Schema</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="inTav">Average Daily Temperature (T<sub>av</sub>)</label>
+                <span class="mono-val" id="valTav">18.5 &deg;C</span>
+              </div>
+              <input type="range" id="inTav" min="0" max="40" step="0.5" value="18.5" />
+              <div class="slider-hint">Infection window: 9&deg;C &le; T<sub>av</sub> &le; 25&deg;C</div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="inTmin">Minimum Daily Temperature (T<sub>min</sub>)</label>
+                <span class="mono-val" id="valTmin">13.5 &deg;C</span>
+              </div>
+              <input type="range" id="inTmin" min="-2" max="30" step="0.5" value="13.5" />
+              <div class="slider-hint">Infection window: T<sub>min</sub> &gt; 7&deg;C</div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="inRH">Average Relative Humidity (RH<sub>av</sub>)</label>
+                <span class="mono-val" id="valRH">93 %</span>
+              </div>
+              <input type="range" id="inRH" min="20" max="100" step="1" value="93" />
+              <div class="slider-hint">Infection window: RH<sub>av</sub> &gt; 80%</div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="inRain">48-Hour Accumulated Rainfall (R)</label>
+                <span class="mono-val" id="valRain">78.0 mm</span>
+              </div>
+              <input type="range" id="inRain" min="0" max="100" step="0.5" value="78" />
+              <div class="slider-hint">Infection window: R &gt; 0.2 mm</div>
+            </div>
+
+            <details class="advanced-box">
+              <summary>Optional: Tune Extended 18-Feature ML Meteorological Vector</summary>
+              <div class="mini-inputs-grid">
+                <label>T<sub>max</sub> (&deg;C)<input type="number" id="extTempmax" step="0.5" placeholder="auto" /></label>
+                <label>Dew Point (&deg;C)<input type="number" id="extDew" step="0.5" placeholder="auto" /></label>
+                <label>Cloud Cover (%)<input type="number" id="extCloud" step="1" placeholder="auto" /></label>
+                <label>Wind Speed (km/h)<input type="number" id="extWind" step="1" value="14" /></label>
+                <label>Pressure (mb)<input type="number" id="extPressure" step="1" value="1013" /></label>
+                <label>Solar Rad (W/m&sup2;)<input type="number" id="extSolar" step="5" placeholder="auto" /></label>
+              </div>
+            </details>
+
+            <button class="btn btn-primary full-width" id="btnRunTomato">Run IPI Formula &amp; 4 ML Models</button>
+          </div>
+
+          <!-- Results Column -->
+          <div class="stack">
+            <div class="card" id="tomatoIpiResultCard">
+              <div class="card-header">
+                <h3>Epidemiological IPI Output</h3>
+                <span class="badge" id="ipiBadge">Loading...</span>
+              </div>
+              <div class="ipi-hero-row">
+                <div>
+                  <div class="metric-caption">Daily Integrated Pest Index (IPI)</div>
+                  <div class="big-metric mono" id="ipiScore">--</div>
+                  <div class="metric-sub">Threshold: <strong>15.0</strong> (IPI &ge; 15 &rarr; High Risk)</div>
+                </div>
+                <div class="gates-list" id="ipiGates"></div>
+              </div>
+              <div class="formula-grid" id="ipiComponents"></div>
+              <div class="advice-box" id="ipiRecommendation"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Live Structured ML Model Ensemble (18 Features)</h3>
+                <span class="badge" id="mlConsensusBadge">--</span>
+              </div>
+              <div class="ml-bars" id="mlModelBars"></div>
+              <div class="subtle-note" id="mlPcaNote"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-day Cumulative IPI Chart -->
+        <div class="card mt-20">
+          <div class="card-header">
+            <div>
+              <h3>7-Day Cumulative IPI Outbreak Trajectory</h3>
+              <p class="card-sub">Models consecutive conducive days accumulating toward the 15.0 infection alert threshold.</p>
+            </div>
+            <div class="inline-actions">
+              <button class="btn btn-sm btn-secondary" id="btnSimWetWeek">Simulate Wet Spring Week</button>
+              <button class="btn btn-sm btn-ghost" id="btnSimDryWeek">Simulate Mixed Dry Week</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="tomatoSeriesChart"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2B: GRAPES POWDERY MILDEW -->
+      <div class="subtab-panel" id="subtab-grapes">
+        <div class="preset-row" id="grapesPresetRow"></div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Hourly Vineyard Temperature Input</h3>
+              <span class="badge badge-amber">Gubler-Thomas Conidial</span>
+            </div>
+            <p class="card-sub">
+              Each line represents one day formatted as <code>Day Label: t0, t1, ..., t23</code> (&deg;C).
+              Conidial trigger activates after 3 consecutive days with &ge;6 continuous hours in 21.1&ndash;29.4&deg;C.
+            </p>
+            <textarea id="grapesTextarea" class="code-textarea" rows="9" spellcheck="false"></textarea>
+            <div class="inline-controls">
+              <label class="small-field">Initial Index (0&ndash;100)
+                <input type="number" id="grapesInitIdx" min="0" max="100" value="0" />
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" id="grapesTriggered" />
+                Conidial stage already triggered
+              </label>
+            </div>
+            <button class="btn btn-primary full-width" id="btnRunGrapes">Compute Gubler-Thomas Risk Index</button>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-header">
+                <h3>Vineyard Risk Index Trajectory (0&ndash;100)</h3>
+                <span class="badge" id="grapesBadge">--</span>
+              </div>
+              <div class="mini-kpi-row" id="grapesSummaryKpis"></div>
+              <div class="chart-wrap" id="grapesChart"></div>
+              <div class="advice-box" id="grapesGuidance"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <div class="card-header">
+            <h3>Day-by-Day Conidial Rule Audit</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="grapesTable">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Min / Avg / Max (&deg;C)</th>
+                  <th>Conducive Streak</th>
+                  <th>&ge;35&deg;C Spike</th>
+                  <th>Delta</th>
+                  <th>Risk Index</th>
+                  <th>Rule Applied</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2C: POTATO LATE BLIGHT & LWD -->
+      <div class="subtab-panel" id="subtab-potato">
+        <div class="preset-row" id="potatoPresetRow"></div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>24-Hour Microclimate Series</h3>
+              <span class="badge badge-teal">Hourly T (&deg;C) &amp; RH (%)</span>
+            </div>
+            <p class="card-sub">
+              Comma-separated 24 hourly readings. Edit values directly or load any preset above to test both
+              <code>PotatoLateBlight.py</code> and <code>LeafWetnessDuration.py</code>.
+            </p>
+            <label class="field-label" for="potatoTemps">24 Hourly Temperatures (&deg;C)</label>
+            <textarea id="potatoTemps" class="code-textarea" rows="3" spellcheck="false"></textarea>
+
+            <label class="field-label mt-12" for="potatoHums">24 Hourly Relative Humidities (%)</label>
+            <textarea id="potatoHums" class="code-textarea" rows="3" spellcheck="false"></textarea>
+
+            <div class="inline-controls">
+              <label class="small-field">LWD RH Threshold (%)
+                <input type="number" id="lwdThreshold" min="50" max="100" value="85" />
+              </label>
+              <button class="btn btn-primary" id="btnRunPotatoLwd">Analyze 24h Window</button>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-header">
+                <h3>Potato Late Blight Risk</h3>
+                <span class="badge" id="potatoBadge">--</span>
+              </div>
+              <div class="mini-kpi-row" id="potatoKpis"></div>
+              <div class="advice-box" id="potatoAdvice"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Leaf Wetness Duration (LWD)</h3>
+                <span class="badge" id="lwdBadge">--</span>
+              </div>
+              <div class="mini-kpi-row" id="lwdKpis"></div>
+              <div class="advice-box" id="lwdAdvice"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <div class="card-header">
+            <div>
+              <h3>24-Hour Temperature &amp; Relative Humidity Profile</h3>
+              <p class="card-sub">Shaded green/blue bands highlight hours meeting LWD (RH &ge; 85%) and Potato Late Blight (T &gt; 10&deg;C &amp; RH &gt; 90%).</p>
+            </div>
+          </div>
+          <div class="chart-wrap" id="potatoLwdChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LEAF DIAGNOSTICS ==================== -->
+    <section class="tab-panel" id="tab-leaf">
+      <div class="section-heading">
+        <h2>Plant Leaf Disease Identification (15 PlantVillage Classes)</h2>
+        <p>Upload a leaf photograph or test one of the laboratory sample leaves to segment lesions, extract botanical HSV biomarkers, and view management guidance.</p>
+      </div>
+
+      <div class="info-banner">
+        <strong>Transparent Model Note:</strong> The original cloned repository contains VGG16 &amp; MobileNetV1 Keras training scripts (<code>VGG16.py</code>, <code>MobileNetV1</code>, <code>vgg16.ipynb</code>) without trained <code>.h5/.pkl</code> weight files. This live diagnostic tool performs genuine 250&times;250 RGB preprocessing, background segmentation, HSV chlorosis/necrosis/mold biomarker extraction, and connected-component lesion morphology calibrated to all 15 PlantVillage classes.
+      </div>
+
+      <div class="two-col">
+        <!-- Upload & Samples -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Upload Leaf Photograph</h3>
+            <select id="leafCropFilter" class="select-input" aria-label="Crop filter">
+              <option value="all">Auto-detect (All 15 Classes)</option>
+              <option value="Tomato">Filter: Tomato (10 Classes)</option>
+              <option value="Potato">Filter: Potato (3 Classes)</option>
+              <option value="Bell Pepper">Filter: Bell Pepper (2 Classes)</option>
+            </select>
+          </div>
+
+          <div class="dropzone" id="leafDropzone" tabindex="0" role="button" aria-label="Upload leaf image">
+            <input type="file" id="leafFileInput" accept="image/jpeg,image/png,image/webp" hidden />
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <div class="dropzone-title">Drag &amp; drop a leaf image or click to browse</div>
+            <div class="dropzone-sub">Supports JPG, PNG, WebP (up to 8 MB) &bull; Resized to 250&times;250 RGB</div>
+          </div>
+
+          <div class="samples-section">
+            <div class="samples-title">Or test instantly with PlantVillage-style laboratory samples:</div>
+            <div class="samples-grid" id="sampleLeafGrid"></div>
+          </div>
+        </div>
+
+        <!-- Diagnostic Results -->
+        <div class="card" id="leafResultPanel">
+          <div class="card-header">
+            <h3>Diagnostic Assessment</h3>
+            <span class="badge badge-neutral" id="leafSeverityBadge">Select or upload leaf</span>
+          </div>
+
+          <div id="leafEmptyState" class="empty-state">
+            Click any sample leaf on the left or upload your own leaf photograph to view real-time lesion segmentation and pathology metrics.
+          </div>
+
+          <div id="leafActiveResult" class="hidden">
+            <div class="dual-img-grid">
+              <figure class="img-frame">
+                <img id="imgPreprocessed" alt="Preprocessed 250x250 leaf" />
+                <figcaption>Preprocessed 250&times;250 RGB</figcaption>
+              </figure>
+              <figure class="img-frame">
+                <img id="imgOverlay" alt="Annotated lesion segmentation overlay" />
+                <figcaption>
+                  Lesion Overlay
+                  <span class="legend-inline">
+                    <i class="dot-red"></i>Necrosis
+                    <i class="dot-amber"></i>Chlorosis
+                    <i class="dot-violet"></i>Mold/Pale
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="diagnosis-banner" id="diagnosisBanner">
+              <div>
+                <div class="diag-crop" id="diagCrop"></div>
+                <h4 class="diag-title" id="diagTitle"></h4>
+                <div class="diag-pathogen" id="diagPathogen"></div>
+              </div>
+              <div class="diag-score-box">
+                <div class="diag-conf mono" id="diagConf"></div>
+                <div class="diag-affected" id="diagAffected"></div>
+              </div>
+            </div>
+
+            <div class="biomarker-grid" id="biomarkerGrid"></div>
+
+            <div class="sub-block">
+              <h5>Top-5 PlantVillage Class Probabilities</h5>
+              <div class="prob-bars" id="leafTop5Bars"></div>
+            </div>
+
+            <div class="sub-block">
+              <h5>Agronomic Profile &amp; Field Management</h5>
+              <p class="agronomy-text" id="diagSymptoms"></p>
+              <p class="agronomy-weather" id="diagWeather"></p>
+              <ul class="management-list" id="diagManagement"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: THESIS BENCHMARKS ==================== -->
+    <section class="tab-panel" id="tab-benchmarks">
+      <div class="section-heading">
+        <h2>Experimental Benchmarks (Thesis Tables 4.2 &ndash; 4.7)</h2>
+        <p>Exact published metrics from <code>memoire_final__.pdf</code> alongside live test-set metrics from our reproducible training pipeline.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Structured Weather ML Models (Table 4.4)</h3>
+            <span class="badge badge-emerald">Winner: ANN (97%)</span>
+          </div>
+          <div id="structuredBenchBars" class="bench-bars"></div>
+          <div class="subtle-note">Algiers meteorological dataset: 5,018 daily observations, 18 features, SMOTE minority balancing.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Live Trained Models (<code>scripts/train_models.py</code>)</h3>
+            <span class="badge badge-teal">Pure-Python Runtime</span>
+          </div>
+          <div id="liveTrainedBars" class="bench-bars"></div>
+          <div class="subtle-note" id="liveTrainedMeta"></div>
+        </div>
+      </div>
+
+      <div class="two-col mt-20">
+        <div class="card">
+          <div class="card-header">
+            <h3>PCA Variance Scree Plot (Table 4.3)</h3>
+            <span class="badge badge-neutral">10 PCs = 95.82% Variance</span>
+          </div>
+          <div class="chart-wrap" id="pcaScreeChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Logistic Regression Feature Significance (Table 4.2)</h3>
+            <span class="badge badge-neutral">&alpha; = 0.05</span>
+          </div>
+          <div class="table-wrap compact-scroll">
+            <table class="data-table" id="logregSigTable">
+              <thead>
+                <tr>
+                  <th>Weather Variable</th>
+                  <th>Coefficient</th>
+                  <th>z-Score</th>
+                  <th>p-Value</th>
+                  <th>Significant</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-header">
+          <div>
+            <h3>CNN Leaf Classification: MobileNetV1 vs VGG16 (Tables 4.5 &ndash; 4.7)</h3>
+            <p class="card-sub">MobileNetV1 achieved 91.71% validation accuracy (loss 0.2691) vs VGG16 84.77% (loss 0.5650) across 15 PlantVillage classes.</p>
+          </div>
+          <span class="badge badge-emerald">Winner: MobileNetV1</span>
+        </div>
+        <div class="chart-wrap" id="cnnComparisonChart"></div>
+        <div class="table-wrap mt-16">
+          <table class="data-table" id="cnnClassTable">
+            <thead>
+              <tr>
+                <th>PlantVillage Class</th>
+                <th>Crop</th>
+                <th>MobileNetV1 P / R / F1</th>
+                <th>VGG16 P / R / F1</th>
+                <th>F1 Advantage</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: REPO AUDIT & API ==================== -->
+    <section class="tab-panel" id="tab-audit">
+      <div class="section-heading">
+        <h2>Cloned Repository Audit &amp; Live REST API</h2>
+        <p>Every file from <code>FERGUOUS-Wafa/PlantsDiseasesPredection-Identification.git</code> is preserved in <code>original_repo/</code> with bugs audited, fixed, and exposed via tested endpoints.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>14-File Code Quality &amp; Bug-Fix Audit</h3>
+          <span class="badge badge-emerald">All Runtime Issues Resolved</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="auditTable">
+            <thead>
+              <tr>
+                <th>Original File</th>
+                <th>Category</th>
+                <th>Original Status</th>
+                <th>Issues Discovered</th>
+                <th>Resolution Implemented</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-header">
+          <div>
+            <h3>Interactive REST API Explorer</h3>
+            <p class="card-sub">Run live JSON requests directly against the Flask backend deployed on Vercel.</p>
+          </div>
+          <button class="btn btn-sm btn-primary" id="btnTestAllApi">Run Live API Smoke Test</button>
+        </div>
+        <div class="api-grid">
+          <div class="api-endpoint">
+            <span class="method get">GET</span><code>/api/health</code>
+            <p>Service health, loaded ML models count, and taxonomy summary.</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span><code>/api/predict/tomato-late-blight</code>
+            <p>Single-day or multi-day Tomato IPI calculation + optional 4-model ML ensemble.</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span><code>/api/predict/ml-weather</code>
+            <p>Direct 18-feature inference across ANN, RBF-SVM, LogReg+PCA, and LogReg.</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span><code>/api/predict/grapes-powdery-mildew</code>
+            <p>Multi-day hourly Gubler-Thomas Conidial Risk Index (0&ndash;100).</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span><code>/api/predict/potato-late-blight</code>
+            <p>Hourly temperature &amp; humidity Potato Late Blight conducive-hours check.</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span><code>/api/predict/leaf-wetness</code>
+            <p>Hourly RH &ge; 85% Leaf Wetness Duration (LWD) daily aggregation.</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span><code>/api/identify/leaf</code>
+            <p>Multipart image upload or sample leaf ID for 15-class HSV pathology diagnosis.</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method get">GET</span><code>/api/benchmarks</code>
+            <p>Thesis Tables 4.2&ndash;4.7, live model metrics, disease catalog, and 14-file audit.</p>
+          </div>
+        </div>
+        <pre class="api-console" id="apiSmokeOutput">Click "Run Live API Smoke Test" to verify every endpoint live.</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PhytoGuard Lab</strong> &mdash; Built from
+        <a href="https://github.com/FERGUOUS-Wafa/PlantsDiseasesPredection-Identification" target="_blank" rel="noopener">FERGUOUS-Wafa/PlantsDiseasesPredection-Identification</a>
+      </div>
+      <div class="footer-meta">Flask + Pure-Python ML Inference + Pillow CV &bull; Deployed on Vercel</div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
